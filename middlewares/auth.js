@@ -29,19 +29,21 @@ export default async function authMiddleware(req, res, next) {
 
     try {
         const [rows] = await db.execute(
-            `SELECT id, username, role, token_version
-             FROM users WHERE id = ?`,
+            `SELECT 
+                Staff_id													AS staffId
+            ,	Staff_name													AS staffName
+            ,	showEmail(Staff_email, Staff_email_show)					AS staffEmail
+            ,	showPhone(Staff_phone_number, Staff_phone_number_show)		AS staffPhoneNumber
+            ,	DATE_FORMAT(Staff_sign_date, '%Y-%m-%d')					AS staffSignDate
+            ,	Staff_profile_image											AS staffProfileImage
+            ,	Staff_description											AS staffDescription
+            ,	getRow(Staff_admin_type)									AS staffAdminType
+            FROM Staff 
+            WHERE Staff_Id = ?`,
             [decoded.id]
         );
 
         const user = rows[0];
-
-        if (!user || user.token_version !== decoded.version) {
-            return res.status(401).json({
-                message: '다시 로그인해주세요.'
-            });
-        }
-
         req.user = user;
 
         next();

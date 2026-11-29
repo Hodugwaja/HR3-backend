@@ -79,10 +79,10 @@ router.post('/login', loginLimter, async (req, res) => {
     }
 });
 
-router.patch('/chpassword', authMiddleware, loginLimter, async (req, res) => {
+router.patch('/chpassword', loginLimter, authMiddleware, async (req, res) => {
 
     const {currentPassword, newPassword} = req.body ?? {};
-    const userId = req.user.id;
+    const userId = req.body.staffId;
 
     if(
         typeof currentPassword !== 'string' ||
