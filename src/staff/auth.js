@@ -137,8 +137,6 @@ router.patch('/chpassword', loginLimter, authMiddleware, async (req, res) => {
             message: '서버 오류가 발생했습니다.'
         });
     }
-
-
 });
 
 

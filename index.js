@@ -15,11 +15,15 @@ import staffRouter from './src/staff/staff.js';
 import authRouter from './src/staff/auth.js';
 import productRouter from './src/product/products.js';
 import payRouter from './src/pay/pay.js';
+import processRouter from './src/pay/process.js';
+import processDataRouter from './src/pay/processData.js';
 
 app.use('/api/af3/auth/', authRouter);
 app.use('/api/af3/staff/', staffRouter);
 app.use('/api/af3/product/', productRouter);
 app.use('/api/af3/pay/', payRouter);
+app.use('/api/af3/pay/process', processRouter);
+app.use('/api/af3/pay/processData', processDataRouter);
 
 if (!process.env.JWT_SECRET ||
     process.env.JWT_SECRET.length < 32) {
