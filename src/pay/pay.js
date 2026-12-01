@@ -25,7 +25,7 @@ router.get('/check', async (req, res) => {
 });
 
 // 결제 수단 변경
-router.patch('/update', loginLimter, authMiddleware, async (req, res) => {
+router.patch('/update', async (req, res) => {
     const {orderId, purchaseType} = req.body ?? {};
 
     try {
@@ -52,7 +52,7 @@ router.patch('/update', loginLimter, authMiddleware, async (req, res) => {
 });
 
 // 결제 완료 처리
-router.patch('/confirm', loginLimter, authMiddleware, async (req, res) => {
+router.patch('/confirm', async (req, res) => {
     const { orderId } = req.query;
 
     try {
