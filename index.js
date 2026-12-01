@@ -4,7 +4,10 @@ import dotenv from 'dotenv';
 
 const app = express(); // Express 객체
 
-app.use(cors()); // 미들웨어를 등록하는 함수
+app.use(cors({
+  origin: 'http://localhost:5173',
+  credentials: true
+})); // 미들웨어를 등록하는 함수
 app.use(express.json()); // JSON 파싱
 
 dotenv.config();

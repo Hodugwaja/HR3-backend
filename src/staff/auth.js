@@ -34,6 +34,7 @@ router.post('/login', loginLimter, async (req, res) => {
         const [rows] = await db.query(`
             SELECT 
                 IF(sha2(?, 256) = Staff_password, 'C', 'N') AS matchPassword
+            ,   IF(staff_admin_type = 999, 'POS', 'USER')   AS staffRole
             FROM 
                 Staff 
             WHERE 1=1 
@@ -65,7 +66,8 @@ router.post('/login', loginLimter, async (req, res) => {
         // 비밀번호 확인 작업
         rows[0].matchPassword === 'C' ? res.status(200).json({
             message: '로그인 성공',
-            token: token
+            token: token,
+            role: rows[0].staffRole
         }) : res.status(401).json({
             message: '아이디 또는 비밀번호가 잘못되었습니다.'
         });
