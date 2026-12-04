@@ -18,8 +18,7 @@ router.get('/', async (req, res) => {
             ,	DATE_FORMAT(Orders_date, '%Y-%m-%d')		AS ordersDate
             ,	Orders_Purchase_Type						AS ordersPurchaseType
             FROM Orders
-            WHERE 1=1
-            AND Orders_number = ?;`, [ordersNumber]
+            WHERE 1=1;`
         );
 
         if (rows.length === 0) {
@@ -51,8 +50,7 @@ router.get('/content', async (req, res) => {
             ,	Product_cost			AS productCost
             ,	Product_count			AS productCount
             FROM Orders_Content
-            WHERE 1=1
-            AND Orders_Number = ?;`, [ordersNumber]
+            WHERE 1=1;`
         );
 
         if (rows.length === 0) {
@@ -87,8 +85,7 @@ router.get('/content/item', async (req, res) => {
             ,	Product_cost					AS productCost
             ,	Product_count					AS productCount
             FROM Orders_Content_Item
-            WHERE 1=1
-            AND Orders_number = ?;`, [ordersNumber]
+            WHERE 1=1;`
         );
 
         if (rows.length === 0) {

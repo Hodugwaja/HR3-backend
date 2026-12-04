@@ -106,39 +106,19 @@ router.get('/content/item', async (req, res) => {
     }
 });
 
-// 결제 내역 완료 여부 확인
-router.get('/check', async (req, res) => {
-    try{
-        const [rows] = await db.execute(
-            `SELECT 
-                COUNT(*) notFinished 
-            FROM Orders 
-            WHERE 1=1 
-            AND Orders_remittance = 0;`
-        );
-
-        res.json(rows[0].notFinished);
-
-    }catch(error){
-        console.log(error);
-        res.status(500).json({
-            message : '서버 오류'
-        })
-    }
-});
 
 // 결제 수단 변경
-router.patch('/update', async (req, res) => {
-    const {orderId, purchaseType} = req.body ?? {};
+router.patch('/confirm', async (req, res) => {
+    const {orderId, confirmType} = req.body ?? {};
 
     try {
         const [result] = await db.execute(
             `
             UPDATE Orders
             SET
-                Orders_Purchase_Type = ?
+                Orders_Confrim = ?
             WHERE 1=1
-            AND Order_Number = ?;`, [purchaseType, orderId]
+            AND Order_Number = ?;`, [confirmType, orderId]
         );
 
         res.json({
@@ -155,7 +135,7 @@ router.patch('/update', async (req, res) => {
 });
 
 // 결제 완료 처리
-router.patch('/confirm', async (req, res) => {
+router.patch('/remittance', async (req, res) => {
     const { orderId } = req.query;
 
     try {

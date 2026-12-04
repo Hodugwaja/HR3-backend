@@ -15,8 +15,7 @@ const loginLimter = rateLimit ({
 });
 
 router.post('/login', loginLimter, async (req, res) => {
-    const {id, password} = req.body ?? {};
-
+    const {staffId, staffPassword} = req.body ?? {};
     try{
         const [rows] = await db.query(`
             SELECT 
@@ -26,7 +25,7 @@ router.post('/login', loginLimter, async (req, res) => {
                 Staff 
             WHERE 1=1 
             AND Staff_Id = ?;
-            `, [password, id]
+            `, [staffPassword, staffId]
         );
         
         // 유저 존재여부 확인 작업
@@ -37,6 +36,7 @@ router.post('/login', loginLimter, async (req, res) => {
         }
         
 
+        /*
         //JWT 생성
         const token = jwt.sign(
             {
@@ -46,14 +46,13 @@ router.post('/login', loginLimter, async (req, res) => {
             process.env.JWT_SECRET,
             {
                 algorithm: 'HS256',
-                expiresIn: '1d'
+                expiresIn: 'staffId'
             }
         );
-        
+        */
         // 비밀번호 확인 작업
         rows[0].matchPassword === 'C' ? res.status(200).json({
             message: '로그인 성공',
-            token: token,
             role: rows[0].staffRole
         }) : res.status(401).json({
             message: '아이디 또는 비밀번호가 잘못되었습니다.'

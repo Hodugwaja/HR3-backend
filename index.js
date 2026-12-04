@@ -23,7 +23,7 @@ import productRouter from './src/product/products.js';
 import orderRouter from './src/order/order.js';
 import ordersRouter from './src/order/orders.js';
 import createOrderRouter from './src/order/create.js';
-import posRouter from './src/order/pos.js';
+import posRouter from './src/pos/pos.js';
 
 app.use('/api/af3/auth/', authRouter); //로그인, Staff관리 등 담당
 app.use('/api/af3/staff/', staffRouter); // 스태프 인원 가져오기 담당
