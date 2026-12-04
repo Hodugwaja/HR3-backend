@@ -5,9 +5,12 @@ import dotenv from 'dotenv';
 const app = express(); // Express 객체
 
 app.use(cors({
-  origin: 'http://localhost:5173',
-  credentials: true
-})); // 미들웨어를 등록하는 함수
+    origin: [
+        'http://localhost:5173',
+        'http://10.105.17.25:5173'
+    ],
+    credentials: true
+}));// 미들웨어를 등록하는 함수
 app.use(express.json()); // JSON 파싱
 
 dotenv.config();
@@ -17,16 +20,18 @@ const port = process.env.PORT;
 import staffRouter from './src/staff/staff.js';
 import authRouter from './src/staff/auth.js';
 import productRouter from './src/product/products.js';
-import payRouter from './src/pay/pay.js';
-import processRouter from './src/pay/process.js';
-import processDataRouter from './src/pay/processData.js';
+import orderRouter from './src/order/order.js';
+import ordersRouter from './src/order/orders.js';
+import createOrderRouter from './src/order/create.js';
+import posRouter from './src/order/pos.js';
 
-app.use('/api/af3/auth/', authRouter);
-app.use('/api/af3/staff/', staffRouter);
-app.use('/api/af3/product/', productRouter);
-app.use('/api/af3/pay/', payRouter);
-app.use('/api/af3/pay/process', processRouter);
-app.use('/api/af3/pay/processData', processDataRouter);
+app.use('/api/af3/auth/', authRouter); //로그인, Staff관리 등 담당
+app.use('/api/af3/staff/', staffRouter); // 스태프 인원 가져오기 담당
+app.use('/api/af3/product/', productRouter); // 물품 담당
+app.use('/api/af3/order/', orderRouter);
+app.use('/api/af3/orders/', ordersRouter);
+app.use('/api/af3/order/create', createOrderRouter); // 거래 물품 생성 관련
+app.use('/api/af3/pos', posRouter); // 포스기 관련 
 
 if (!process.env.JWT_SECRET ||
     process.env.JWT_SECRET.length < 32) {

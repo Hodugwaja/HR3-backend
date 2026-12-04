@@ -17,19 +17,6 @@ const loginLimter = rateLimit ({
 router.post('/login', loginLimter, async (req, res) => {
     const {id, password} = req.body ?? {};
 
-     if (
-        typeof id !== 'string' ||
-        typeof password !== 'string' ||
-        !id.trim() ||
-        id.length > 50 ||
-        !password ||
-        Buffer.byteLength(password, 'utf8') > 72
-    ) {
-        return res.status(400).json({
-            message: '잘못된 로그인 정보입니다.'
-        });
-    }
-
     try{
         const [rows] = await db.query(`
             SELECT 
