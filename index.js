@@ -9,10 +9,10 @@ const app = express();
 const port = Number(process.env.PORT || 25505);
 
 // Nginx 프록시 신뢰 설정
-app.set('trust proxy', 'loopback');
+app.set('trust proxy', false);
 
 app.use(cors({
-    origin: true,
+    origin: FRONTEND_ORIGINS,
     credentials: true
 }));
 // 미들웨어를 등록하는 함수
@@ -46,7 +46,7 @@ app.get('/', (req, res) => {
     res.send(`공군부스3 백엔드 쪽임`);
 })
 
-app.listen(port, '127.0.0.1', () => {
+app.listen(port, '0.0.0.0', () => {
     console.log(`서버 실행 완료\n포트번호 : ${port}`);
 });
 
