@@ -5,20 +5,20 @@ const router = express.Router();
 
 // 메인 상품 조회
 router.get('/read', async (req, res) => {
-   const { eventNumber } = req.query;
+   //const { eventNumber } = req.query;
     try{
         const [rows] = await db.execute(
             `SELECT 
                 Product_number						AS productNumber
             ,	Product_name						AS productName
             ,	Product_type						AS productType
-            ,	FORMAT(Product_cost, 0)				AS productCost
-            ,	FORMAT(Product_Count, 0)	    	AS productCount
-            ,	FORMAT(Product_Left, 0)		        AS productLeft
-            ,	FORMAT(Product_max_count, 0)		AS productMaxCount
+            ,	Product_cost        				AS productCost
+            ,	Product_Count       	     	    AS productCount
+            ,	Product_Left 		                AS productLeft
+            ,	Product_max_count       	    	AS productMaxCount
             FROM Product
             WHERE 1=1
-            AND Event_number = ?;`, [eventNumber]
+            AND Event_number = 1;`, //[eventNumber]
         );
 
         if (rows.length === 0) {
@@ -47,10 +47,10 @@ router.get('/readContent', async (req, res) => {
             ,	Product_number						AS productNumber
             ,	product_name						AS productName
             ,	Product_Item_name					AS productItemName
-            ,	FORMAT(Product_Item_cost, 0)		AS productItemCost
-            ,	FORMAT(Product_Item_Count, 0)		AS productItemCount
-            ,	FORMAT(Product_Item_Left, 0)		AS productItemLeft
-            ,	FORMAT(Product_Item_max_count, 0)	AS productItemMaxCount
+            ,	Product_Item_cost		AS productItemCost
+            ,	Product_Item_Count		AS productItemCount
+            ,	Product_Item_Left		AS productItemLeft
+            ,	Product_Item_max_count	AS productItemMaxCount
             FROM Product_Item
             WHERE 1=1
             AND Product_number = ?;`, [productNumber]

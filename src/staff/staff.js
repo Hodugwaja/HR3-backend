@@ -16,9 +16,15 @@ router.get('/read', async (req, res) => {
             ,	Staff_profile_image											AS staffProfileImage
             ,	Staff_description											AS staffDescription
             ,	getRow(Staff_admin_type)									AS staffAdminType
+            ,   Staff_personal_color                                        AS staffPersonalColor
+            ,   Staff_secondary_color                                       AS staffSecondaryColor
+            ,   Staff_Base_Number                                           AS staffBaseNumber
+            ,   Staff_main                                                  AS staffMain
+            ,   Staff_status                                                AS staffStatus
             FROM Staff
             WHERE 1=1
-            ORDER BY RAND();`
+            AND Staff_id != 'POSS'
+            ORDER BY Staff_name ASC;`
         );
 
         if (rows.length === 0) {
