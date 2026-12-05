@@ -19,6 +19,7 @@ router.get('/member', async (req, res) => {
             ,   Staff_status                    AS staffStatus
             ,   Staff_last_name                 AS staffLastName
             ,   Staff_first_name                AS staffFirstName
+            ,   '휴머의 릴레이창작단'              AS boothName 
             FROM Staff
             WHERE 1=1
             AND Staff_id != 'POSS'
