@@ -1,20 +1,26 @@
+import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
-import dotenv from 'dotenv';
+import cookieParser from 'cookie-parser';
 
-const app = express(); // Express 객체
+import authRouter from './routes/af3/auth.js';
+import { FRONTEND_ORIGINS } from './config/auth.js';
+
+const app = express();
+const port = Number(process.env.PORT || 1212);
+
+// Nginx 프록시 신뢰 설정
+app.set('trust proxy', 'loopback');
 
 app.use(cors({
-    origin: [
-        'http://localhost:5173',
-        'http://10.105.17.25:5173'
-    ],
+    origin: FRONTEND_ORIGINS,
     credentials: true
-}));// 미들웨어를 등록하는 함수
+}));
+// 미들웨어를 등록하는 함수
 app.use(express.json()); // JSON 파싱
+app.use(cookieParser());
 
 dotenv.config();
-const port = process.env.PORT;
 
 // 각각 라우터
 import staffRouter from './src/staff/staff.js';
@@ -42,6 +48,13 @@ app.get('/', (req, res) => {
     res.send(`공군부스3 백엔드 쪽임`);
 })
 
-app.listen(port, () => {
+app.listen(port, '127.0.0.1', () => {
     console.log(`서버 실행 완료\n포트번호 : ${port}`);
+});
+
+app.get('/api/health', (req, res) => {
+    res.json({
+        status: 'OK',
+        message: 'HR3 Backend Server Online'
+    });
 });
