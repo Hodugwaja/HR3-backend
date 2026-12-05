@@ -3,7 +3,6 @@ import express from 'express';
 import cors from 'cors';
 import cookieParser from 'cookie-parser';
 
-import authRouter from './routes/af3/auth.js';
 import { FRONTEND_ORIGINS } from './config/auth.js';
 
 const app = express();
@@ -20,11 +19,10 @@ app.use(cors({
 app.use(express.json()); // JSON 파싱
 app.use(cookieParser());
 
-dotenv.config();
 
 // 각각 라우터
-import staffRouter from './src/staff/staff.js';
 import authRouter from './src/staff/auth.js';
+import staffRouter from './src/staff/staff.js';
 import productRouter from './src/product/products.js';
 import orderRouter from './src/order/order.js';
 import ordersRouter from './src/order/orders.js';
