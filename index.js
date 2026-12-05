@@ -6,7 +6,7 @@ import cookieParser from 'cookie-parser';
 import { FRONTEND_ORIGINS } from './config/auth.js';
 
 const app = express();
-const port = Number(process.env.PORT || 1212);
+const port = Number(process.env.PORT || 25505);
 
 // Nginx 프록시 신뢰 설정
 app.set('trust proxy', 'loopback');
