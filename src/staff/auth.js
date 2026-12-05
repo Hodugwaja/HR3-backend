@@ -166,6 +166,7 @@ router.post('/login', checkOrigin, loginLimiter, async (req, res) => {
             token : token,
 
             role: staff.staffRole,
+            staffId: staff.staffId,
             staffAdminType: staff.staffAdminType,
 
             user: {
