@@ -12,7 +12,7 @@ const port = Number(process.env.PORT || 1212);
 app.set('trust proxy', 'loopback');
 
 app.use(cors({
-    origin: FRONTEND_ORIGINS,
+    origin: true,
     credentials: true
 }));
 // 미들웨어를 등록하는 함수
