@@ -4,9 +4,6 @@ import db from '../../db.js';
 const router = express.Router();
 
 router.get('/', async (req, res) => {
-
-    const { ordersNumber } = req.query
-
     try{
         const [rows] = await db.execute(
             `SELECT 
