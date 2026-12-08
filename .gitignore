@@ -1,5 +1,4 @@
 node_modules/*
-image/*
 .env
 .postman
 postman/*
