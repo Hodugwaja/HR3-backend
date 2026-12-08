@@ -9,7 +9,7 @@ router.post('/', async (req, res) => {
 
     try {
         const [rows] = await db.execute(
-            `SELECT getTableNumber('O') AS ordersNumber;`
+            `SELECT getTableNumber('O', '') AS ordersNumber;`
         );
 
         const [result] = await db.execute(
@@ -47,7 +47,7 @@ router.post('/content', async (req, res) => {
 
     try {
         const [rows] = await db.execute(
-            `SELECT getTableNumber('C') AS ordersContentNumber;`
+            `SELECT getTableNumber('C', ?) AS ordersContentNumber;`, [ordersNumber]
         );
 
         const [result] = await db.execute(
@@ -60,6 +60,7 @@ router.post('/content', async (req, res) => {
             ,	Product_count
             ) VALUES(
                 ?
+            ,	?
             ,	?
             ,	?
             ,	?
@@ -87,7 +88,7 @@ router.post('/content/item', async (req, res) => {
 
     try {
         const [rows] = await db.execute(
-            `SELECT getTableNumber('I') AS ordersContentItemNumber;`
+            `SELECT getTableNumber('I', ?) AS ordersContentItemNumber;`, [ordersNumber]
         );
 
         const [result] = await db.execute(
