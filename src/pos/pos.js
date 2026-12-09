@@ -62,4 +62,25 @@ router.get('/status', async (req, res) => {
     }
 });
 
+router.get('/account', async (req, res) => {
+    try{
+        const [rows] = await db.execute(
+            `SELECT IF(count(*)>0, 1, 0)	AS mode FROM Orders WHERE 1=1 AND Orders_remittance = 0;`
+        );
+
+        if (rows.length === 0) {
+            return res.status(404).json({
+                message: '스태프가 없어용.'
+            });
+        }
+
+        res.json(rows[0]);
+    }catch(error){
+        console.log(error);
+        res.status(500).json({
+            message : '서버 오류'
+        })
+    }
+});
+
 export default router;
