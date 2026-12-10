@@ -79,4 +79,32 @@ router.get('/read/sns', async (req, res) => {
 });
 
 
+// 결제 수단 변경
+router.patch('/update', async (req, res) => {
+    const {staffId, staffStatus} = req.body ?? {};
+
+    try {
+        const [result] = await db.execute(
+            `
+            UPDATE Staff
+            SET
+                Staff_status = ?
+            WHERE 1=1
+            AND Staff_id = ?;`, [staffStatus, staffId]
+        );
+
+        res.json({
+            message: '현황 수정 완료 완료'
+        });
+
+    }catch(error){
+        console.error(error);
+
+        res.status(500).json({
+            message: '서버 오류가 발생했습니다.'
+        });
+    }
+});
+
+
 export default router;
