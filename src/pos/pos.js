@@ -65,7 +65,16 @@ router.get('/status', async (req, res) => {
 router.get('/account', async (req, res) => {
     try{
         const [rows] = await db.execute(
-            `SELECT IF(count(*)>0, 1, 0)	AS mode FROM Orders WHERE 1=1 AND Orders_remittance = 0;`
+            `
+            SELECT 
+                CONCAT(SUBSTRING(Booth_account_number, 1, 4), '-', SUBSTRING(Booth_account_number, 5, 2), '-', SUBSTRING(Booth_account_number, 7, 7))		AS boothAccountNumber			
+            ,	Booth_account_bank											AS boothAccountBank
+            ,	CONCAT(SUBSTRING(Booth_account_depositor, 1, 2), '*')		AS boothAccountDepositer
+            ,	Event_account_Image											AS boothAccountImage
+            FROM Event 
+            WHERE 1=1 
+            AND Event_Number = 1
+            `
         );
 
         if (rows.length === 0) {
